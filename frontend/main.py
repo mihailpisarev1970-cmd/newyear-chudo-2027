@@ -133,7 +133,6 @@ def about() -> None:
         ui.html(f'''<div class="about-layout">
             <img class="about-photo" src="/assets/Mikle.webp?v=20261216" alt="Михаил Писарев — автор проекта">
             <section class="about-frame">
-                <h2>Поздравление от автора</h2>
                 {greeting_html}
             </section>
         </div>''')
