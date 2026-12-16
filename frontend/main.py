@@ -1,5 +1,5 @@
 import os
-import hashlib
+import html
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -10,6 +10,7 @@ from .countdown import countdown, new_year_target
 load_dotenv(Path(__file__).resolve().parent.parent / '.env')
 TARGET = new_year_target(os.getenv('COUNTDOWN_TIME_ZONE', 'Europe/Moscow'))
 STATIC_DIR = Path(__file__).resolve().parent.parent / 'static'
+CONGRATULATIONS_FILE = Path(__file__).resolve().parent / 'congratulations.txt'
 BACKGROUND_VERSION = 'mobile-fast-v1'
 app.add_static_files('/assets', STATIC_DIR)
 
@@ -70,8 +71,14 @@ body:after { opacity:.35; background-image:radial-gradient(circle at 35% 36%,#ff
 @media(prefers-reduced-motion:reduce) { .sparkle { animation:none!important; opacity:.3; } }
 @media(prefers-reduced-motion:reduce) { .neon-title .glint { animation:none!important; opacity:.55; } }
 @media(prefers-reduced-motion:reduce) { .neon-subtitle,.neon-footer { animation:none!important; } }
-.about-video{width:min(100%,960px);aspect-ratio:16/9;border-radius:18px;border:1px solid #e8cd8a66;box-shadow:0 18px 50px #0009;background:#000}
+.about-layout{width:min(1180px,100%);display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);gap:28px;align-items:start}
+.about-photo{width:100%;border-radius:24px;border:1px solid #edcf8a88;box-shadow:0 24px 60px #0009;display:block}
+.about-frame{padding:clamp(20px,3vw,34px);border-radius:24px;border:1px solid #edcf8a88;background:linear-gradient(145deg,#0d2532e8,#111b29e8);box-shadow:0 20px 55px #0009;backdrop-filter:blur(8px);max-height:70vh;overflow:auto}
+.about-frame h2{font:normal clamp(1.7rem,3vw,2.5rem) Georgia,serif;color:#fff0ca;margin:0 0 18px;text-align:center}
+.about-frame p{font:17px/1.75 Georgia,serif;color:#f2ead9;margin:0 0 14px}
+.about-frame p:first-letter{color:#ffe2a0}
 .about-panel{margin-top:24px;width:min(100%,960px);padding:20px;border-radius:18px;background:#ffffff33;border:1px solid #ffffff55;backdrop-filter:blur(4px)}
+@media(max-width:760px){.about-layout{grid-template-columns:1fr}.about-photo{max-width:330px;margin:0 auto}.about-frame{max-height:none}}
 .about-panel a{display:inline-block;margin:6px;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#ffe6a4,#d5a851);color:#17342f;font:700 14px Arial,sans-serif;text-decoration:none}
 </style>'''.replace('BACKGROUND_VERSION', BACKGROUND_VERSION), shared=True)
 
@@ -120,9 +127,16 @@ def home() -> None:
 @ui.page('/about')
 def about() -> None:
     layout()
+    paragraphs = [line.strip() for line in CONGRATULATIONS_FILE.read_text(encoding='utf-8').splitlines() if line.strip()]
+    greeting_html = ''.join(f'<p>{html.escape(line)}</p>' for line in paragraphs)
     with ui.column().classes('hero w-full gap-4 items-center'):
-        ui.html('<video class="about-video" controls loop playsinline preload="none" '
-                'poster="/assets/tree.webp" src="/assets/sayt-small.mp4?v=20261210"></video>')
+        ui.html(f'''<div class="about-layout">
+            <img class="about-photo" src="/assets/Mikle.webp?v=20261216" alt="Михаил Писарев — автор проекта">
+            <section class="about-frame">
+                <h2>Поздравление от автора</h2>
+                {greeting_html}
+            </section>
+        </div>''')
         with ui.row().classes('items-center gap-4 justify-center'):
             ui.link('Зарегистрироваться', '/accounts/register/').classes('cta')
             ui.link('Войти', '/accounts/login/').classes('cta cta-secondary')
