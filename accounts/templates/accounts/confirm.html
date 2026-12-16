@@ -1,0 +1,1 @@
+{% extends 'accounts/base.html' %}{% block content %}<h1>Подтверждение почты</h1><p>Нажмите кнопку, чтобы подтвердить электронную почту.</p><form method="post">{% csrf_token %}<button type="submit">Подтвердить почту</button></form>{% endblock %}

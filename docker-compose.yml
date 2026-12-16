@@ -1,0 +1,59 @@
+services:
+  game:
+    build: .
+    container_name: game
+    restart: unless-stopped
+    env_file:
+      - .env
+    command: ["sh", "/app/docker/entrypoint.sh"]
+    ports:
+      - "127.0.0.1:18000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./deploy/staticfiles:/app/staticfiles
+    depends_on:
+      game-admin:
+        condition: service_healthy
+    networks:
+      - game-net
+
+  frontend:
+    build: .
+    container_name: game-frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      FRONTEND_HOST: 0.0.0.0
+      FRONTEND_PORT: 8080
+    command: ["python", "-m", "frontend.main"]
+    ports:
+      - "127.0.0.1:18080:8080"
+    networks:
+      - game-net
+
+  game-admin:
+    image: postgres:17-alpine
+    container_name: game-admin
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-new_year_2027}
+      POSTGRES_USER: ${POSTGRES_USER:-newyear_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - game-net
+
+volumes:
+  postgres-data:
+
+networks:
+  game-net:
+    driver: bridge

@@ -1,0 +1,9 @@
+{% extends 'accounts/base.html' %}{% load static %}
+{% block extra_head %}
+<style>
+body{background:#000;color:#fff}body:before,body:after{display:none!important}main{max-width:none;width:100%;margin:0;padding:28px clamp(24px,7vw,100px) 70px;background:#000;border:0;box-shadow:none}.story-content{position:relative;z-index:1;max-width:1400px;margin:0 auto;white-space:pre-wrap;color:#f5f5f5;font:18px/2.05 Georgia,serif;letter-spacing:.01em}.back-link{display:inline-block;margin-bottom:18px;padding:11px 16px;border-radius:9px;background:linear-gradient(135deg,#ffe6a4,#d5a851);color:#12242b;text-decoration:none;font-weight:700}.snowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.snowfall span{position:absolute;top:-20px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.8;animation:snow-fall 11s linear infinite}.snowfall span:nth-child(3n){width:3px;height:3px;animation-duration:15s}.snowfall span:nth-child(4n){width:7px;height:7px;animation-duration:9s}@keyframes snow-fall{to{transform:translateY(calc(100vh + 40px)) translateX(25px)}}@media(prefers-reduced-motion:reduce){.snowfall{display:none}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="snowfall" aria-hidden="true">{% for i in '12345678901234567890' %}<span style="left:{{ forloop.counter0|floatformat:0 }}%;animation-delay:-{{ forloop.counter0 }}s"></span>{% endfor %}</div><div class="story-content"><a class="back-link" href="{% url 'quiz_play' 6 %}?v=21">← Вернуться к викторине</a><div>{{ story }}</div></div>
+{% endblock %}

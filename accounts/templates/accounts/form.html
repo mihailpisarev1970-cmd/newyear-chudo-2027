@@ -1,0 +1,18 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% block extra_head %}
+<style>
+body { background:linear-gradient(rgba(5,20,35,.35),rgba(5,20,35,.55)),url('{% static "tree.webp" %}') center center / cover fixed no-repeat; background-color:#102b40; }
+.snowfall { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.snowfall span { position:absolute; top:-12px; width:5px; height:5px; border-radius:50%; background:#fff; opacity:.8; box-shadow:0 0 5px #e6f5ff; animation:snow-fall 12s linear infinite; }
+.snowfall span:nth-child(3n) { width:3px; height:3px; opacity:.65; animation-duration:16s; }
+.snowfall span:nth-child(4n) { width:7px; height:7px; opacity:.75; animation-duration:11s; }
+.snowfall span:nth-child(1){left:4%;animation-delay:-2s}.snowfall span:nth-child(2){left:11%;animation-delay:-8s}.snowfall span:nth-child(3){left:17%;animation-delay:-4s}.snowfall span:nth-child(4){left:24%;animation-delay:-10s}.snowfall span:nth-child(5){left:31%;animation-delay:-6s}.snowfall span:nth-child(6){left:38%;animation-delay:-13s}.snowfall span:nth-child(7){left:44%;animation-delay:-1s}.snowfall span:nth-child(8){left:51%;animation-delay:-7s}.snowfall span:nth-child(9){left:57%;animation-delay:-11s}.snowfall span:nth-child(10){left:63%;animation-delay:-3s}.snowfall span:nth-child(11){left:70%;animation-delay:-9s}.snowfall span:nth-child(12){left:77%;animation-delay:-5s}.snowfall span:nth-child(13){left:83%;animation-delay:-14s}.snowfall span:nth-child(14){left:89%;animation-delay:-6s}.snowfall span:nth-child(15){left:96%;animation-delay:-12s}.snowfall span:nth-child(16){left:20%;animation-delay:-5s}.snowfall span:nth-child(17){left:47%;animation-delay:-10s}.snowfall span:nth-child(18){left:74%;animation-delay:-2s}
+@keyframes snow-fall { from { transform:translate3d(0,-12px,0); } to { transform:translate3d(28px,calc(100vh + 24px),0); } }
+@media(max-width:600px) { body { background-attachment:scroll; } }
+@media(prefers-reduced-motion:reduce) { .snowfall { display:none; } }
+label[for='id_privacy_accepted']{display:none}.privacy-note{margin:10px 0;color:#e6eee9}.privacy-note a{color:#ffe3a0}
+</style>
+{% endblock %}
+{% block background_effect %}<div class="snowfall" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>{% endblock %}
+{% block content %}<h1>{{ title }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}{% if title == 'Регистрация' %}<p class="privacy-note">Я согласен с <a href="{% url 'privacy' %}" target="_blank" rel="noopener noreferrer">политикой конфиденциальности</a>.</p>{% endif %}<button type="submit">{{ title }}</button></form>{% if title == 'Вход' %}<p><a href="{% url 'password_reset_request' %}">Забыли пароль?</a></p>{% endif %}{% if title == 'Восстановление пароля' %}<p class="muted">После отправки письма обязательно проверьте папку «Спам» — ссылка может попасть туда.</p>{% endif %}<p><a href="{% url 'sign_in' %}">Войти</a> · <a href="{% url 'register' %}">Регистрация</a></p>{% endblock %}

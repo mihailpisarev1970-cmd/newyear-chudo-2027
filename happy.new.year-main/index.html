@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Подготовка к Новому году</title>
+
+<!-- Favicon -->
+<link rel="icon" type="image/x-icon" href="/games/happy-year/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/games/happy-year/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/games/happy-year/favicon-16x16.png">
+
+<!-- Apple Touch Icon (Webclip для iOS) -->
+<link rel="apple-touch-icon" sizes="180x180" href="/games/happy-year/apple-touch-icon.png">
+
+<!-- Android Chrome -->
+<link rel="manifest" href="/games/happy-year/site.webmanifest">
+<meta name="theme-color" content="#005638">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Montserrat',sans-serif;
+      background:url('/static/game.webp') center/cover no-repeat fixed;
+      color:#fff;
+      min-height:100vh;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    .screen{
+      min-height:100vh;
+      padding:20px 20px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      text-align:center;
+      align-items: center;
+      display:none;
+    }
+    .screen.active{
+      display:flex;
+    }
+
+    h1{font-size:34px;font-weight:800;margin:16px 0;text-shadow:0 2px 8px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
+    h2{font-size:26px;font-weight:800;margin:16px 0;text-shadow:0 2px 8px rgba(0,0,0,.85),0 1px 2px rgba(0,0,0,.9)}
+    p{font-size:18px;font-weight:600;max-width:100%;margin:0 auto 20px;opacity:1;line-height:1.65;text-shadow:0 2px 6px rgba(0,0,0,.9),0 1px 2px rgba(0,0,0,.95)}
+
+    .screen_box_1{
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .btn{
+      width:100%;
+      max-width:560px;
+      margin-top:16px;
+      padding:16px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:20px;
+      text-shadow:0 1px 3px rgba(0,0,0,.6);
+      cursor:pointer;
+      max-width: 100%;
+    }
+
+    .btn-red{
+      background:#FA1C32;
+      color:#fff;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .sliders{
+      width: 100%;
+      max-width: 560px;
+
+}
+
+    .btn-gray{background:#9D8688;color:#fff}
+    .btn-white{color:#fff;text-decoration:underline;font-size:16px;background:transparent}
+    .dots{margin:30px 0}
+    .dot{
+      display:inline-block;
+      width:10px;height:10px;
+      border-radius:50%;
+      background:#D9D9D9;
+      margin:0 6px;
+      cursor:pointer;
+    }
+    .dot.active{background:#FA1C32}
+
+    /* Комната */
+    .room-wrapper{
+      margin:30px auto;
+      max-width:560px;
+      width: 100%;
+    }
+
+    .rooms{
+      max-width:560px;
+      width: 100%;
+}
+
+    .room-img{
+      position:relative;
+      height:600px;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+    .room-img img{width:100%;height:100%;object-fit:cover}
+    .item{
+      position:absolute;
+      background:#005638;
+      border:4px solid #fff;
+      border-radius:16px;
+      width:72px;
+      height:72px;
+      display:flex;
+      gap:4px;
+      padding-left: 4px;
+      padding-right: 4px;
+      align-items:center;
+      justify-content:center;
+      font-size:36px;
+      cursor:pointer;
+      transition:all .3s;
+    }
+    .item.solved{
+      background:#FA1C32;
+    }
+    .item.solved::after{
+      content:attr(data-num);
+      color:#fff;
+      font-weight:700;
+      font-size:28px;
+    }
+
+    /* Загадки */
+
+    .riddle{
+      align-items: center;
+      width: 100%;
+      max-width: 560px;
+}
+    
+
+    .answers{
+      display:flex;
+      align-items: flex-start;
+      gap: 8px;
+      width:100%;
+      margin-top:24px;
+      margin-bottom:24px;
+      max-width:560px;
+    }
+
+
+    .ans-btn{
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1 0 0;
+      background:#fff;
+      color:#000;
+      padding:8px;
+      border-radius:12px;
+      font-size:20px;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.2s;
+      border:3px solid transparent; /* Добавляем прозрачную рамку */
+}
+.ans-btn.selected{
+  border-color:#FA1C32;
+  background:#ffeaea; /* Легкий красный фон для выделения */
+}
+
+    /* Попапы */
+    .popup{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      background:rgba(0,0,0,0.92);
+      display:flex;align-items:center;justify-content:center;
+      z-index:999;
+      display:none;
+      padding:20px 20px;
+    }
+    .popup.active{display:flex}
+    .popup-content{
+      background:#0a3d1e;
+      padding:40px 30px;
+      border-radius:20px;
+      width:100%;
+      max-width:560px;
+      text-align:center;
+    }
+
+    /* Финальный ввод кода */
+
+    .finaly-cod{
+      align-items: center;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .code-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 40px 0;
+    }
+    .code-inputs{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+    }
+    .final-icons{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      font-size:42px;
+    }
+
+    .icon-code{
+      width:100%;
+    }
+
+    .code-input{
+      width:100%;
+      height:68px;
+      font-size:32px;
+      text-align:center;
+      border-radius:12px;
+      background:#fff;
+      color:#000;
+      font-weight:700;
+      border: 3px solid #fff;
+    }
+
+    /* Поле ввода для снежинки */
+    .number-input-container {
+      width: 100%;
+      max-width: 560px;
+      margin: 30px 0;
+    }
+    
+    .number-input-field {
+      width: 100%;
+      height: 80px;
+      font-size: 32px;
+      text-align: center;
+      border-radius: 12px;
+      background: #fff;
+      color: #000;
+      font-weight: 700;
+      border: 3px solid #fff;
+      padding: 0 20px;
+    }
+    
+    .number-input-field:focus {
+      outline: none;
+      border-color: #FA1C32;
+    }
+    
+    .number-input-field::placeholder {
+      color: #999;
+      font-size: 24px;
+      opacity: 0.7;
+    }
+
+    .code-input.error{
+  border:3px solid #FA1C32;
+  background:#ffeaea;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+    /* Слайдер */
+    .slider-container {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .slider-wrapper {
+      display: flex;
+      transition: transform 0.3s ease;
+      height: 100%;
+    }
+    .slide {
+      min-width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+
+
+/* Центрирование ёлки */
+.tree-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px auto !important;
+}
+
+/* Анимация огоньков - круги и эллипсы */
+#Lights circle, #Lights ellipse {
+  animation: gentleLight 3s infinite ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Анимация звезды - БЕЗ scale, только opacity и яркость */
+#star {
+  animation: starTwinkle 4s infinite ease-in-out;
+}
+
+/* Разные задержки для огоньков */
+#Lights circle:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+#Lights circle:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+/* Звезда мерцает по-своему */
+#star-s2, #star-s1 {
+  animation: starShadow 5s infinite ease-in-out;
+}
+
+/* Плавное увеличение и уменьшение огоньков */
+@keyframes gentleLight {
+  0% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.4;
+    transform: scale(0.95);
+  }
+}
+
+/* Мерцание звезды - БЕЗ движения, только прозрачность и яркость */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.7;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.3);
+  }
+}
+
+/* Тени звезды */
+@keyframes starShadow {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Тени огоньков */
+.shadow-2, .shadow-1 {
+  animation: gentleLight 3s infinite ease-in-out;
+  animation-delay: 0.3s;
+  opacity: 0.5;
+}
+
+/* Для SVG контейнера */
+.svg-container {
+  margin: 0 auto;
+}
+
+.svg-container svg {
+  width: 100%;
+}
+
+/* Стиль для изображения-ссылки */
+.clickable-img {
+  cursor: zoom-in;
+  transition: transform 0.3s;
+  border: 3px solid transparent;
+}
+
+.clickable-img:hover {
+  transform: scale(1.02);
+  border-color: #FA1C32;
+}
+
+/* Специальный стиль для попапа с картинкой */
+#image-popup .popup-content {
+  padding: 0;
+  background: rgba(0,0,0,0.7) !important;
+  backdrop-filter: blur(10px);
+}
+
+#image-popup button {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+    .game-nav{position:fixed;top:18px;left:0;right:0;z-index:9999;display:flex;justify-content:center;pointer-events:none}
+    .game-nav a{pointer-events:auto;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,#ffe6a4,#d5a851);color:#122831;text-decoration:none;font:700 14px 'Montserrat',sans-serif;box-shadow:0 4px 18px #0005}
+    .game-nav a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    body{padding-top:64px;padding-bottom:64px}
+    @media(max-width:600px){.game-nav a{font-size:12px;padding:9px 12px}}
+  </style>
+
+  <link href="https://cdn.jsdelivr.net/gh/Alaev-Co/snowflakes/dist/snow.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="game-nav"><a href="/accounts/dashboard/">← В личный кабинет</a></div>
+<div class="game-nav" style="top:auto;bottom:18px"><a href="/accounts/dashboard/">В личный кабинет →</a></div>
+
+<script src="https://cdn.jsdelivr.net/gh/Alaev-Co/snowflakes/dist/Snow.min.js"></script>
+
+<script>
+  new Snow ();
+</script>
+
+<!-- Экран 1 -->
+<div class="screen active" id="s1">
+  <div class="screen_box_1" id="s1-1">
+    <h1>Спасение Нового года</h1>
+    <p>Разгадывайте головоломки, собирайте цифры и соберите секретный код — заберите свой приз!</p>
+
+    <h2>О чём игра?</h2>
+    <p>Праздник вот-вот наступит, но цифровой хаос грозит сорвать все планы. Уведомления, файлы, вкладки — всё смешалось, а время уходит. Пора навести порядок, чтобы ничто не помешало встретить Новый год.</p>
+    <p>Вас ждёт ваша цифровая комната: именно здесь вы сможете завершить все приготовления, шаг за шагом решая загадки и возвращая контроль над пространством.</p>
+    <p>Ваша цель — спасти праздник: привести цифровой дом в порядок, разгадать все головоломки и ввести итоговый код, чтобы всё было готово к Новому году.</p>
+
+    <div class="btn btn-red" onclick="go(2)">Спасти Новый год</div>
+  </div>
+</div>
+
+<!-- Экран 2-4 в слайдере -->
+<div class="screen" id="s2-4">
+  <div class="sliders">
+  <div class="slider-container">
+    <div class="slider-wrapper" id="slider">
+      <!-- Слайд 2 -->
+      <div class="slide" id="slide2">
+        <div>
+          <h2>Ход игры</h2>
+          <p>Игра проходится на вашем устройстве. Вы попадёте в комнату с пятью предметами-загадками, после нажатия на любой из них вы получите головоломку, которую необходимо решить, чтобы получить итоговый код.</p>
+          <p>Если вы застряли и не знаете, как решить головоломку, используйте кнопку «посмотреть подсказку».</p>
+        </div>
+      </div>
+      
+      <!-- Слайд 3 -->
+      <div class="slide" id="slide3">
+        <div>
+          <h2>Когда игра заканчивается?</h2>
+          <p>Игра закончится тогда, когда вы разгадаете все загадки и введёте итоговый код. Игра подскажет вам об этом.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div>
+    <div class="dots">
+      <span class="dot active" onclick="goToSlide(0)"></span>
+      <span class="dot" onclick="goToSlide(1)"></span>
+    </div>
+    
+    <div class="btn btn-red" onclick="nextSlide()">Далее</div>
+    <div class="btn btn-white" onclick="go(5)">Пропустить обучение</div>
+  </div>
+  </div>
+</div>
+
+<!-- Экран 5 – Комната -->
+<div class="screen" id="room">
+  <div class="rooms">
+    <h2>Загадок разгадано: <span style="color:#FA1C32" id="solvedCount">0</span>/5</h2>
+    
+    <div class="room-wrapper">
+      <div class="room-img">
+        <img src="/games/happy-year/image_49.webp" alt="Новогодняя комната">
+        
+        <!-- Предметы -->
+        <div class="item" style="top:48%;left:12%" data-id="1" onclick="openRiddle(1)">🧦</div>
+        <div class="item" style="top:85%;left:72%" data-id="2" onclick="openRiddle(2)">🎁</div>
+        <div class="item" style="top:25%;left:55%" data-id="3" onclick="openRiddle(3)">❄️</div>
+        <div class="item" style="top:3%;left:5%" data-id="4" onclick="openRiddle(4)">💡</div>
+        <div class="item" style="top:45%;left:80%" data-id="5" onclick="openRiddle(5)">🎄</div>
+      </div>
+    </div>
+    
+    <div class="btn btn-red" onclick="go(8)">Указать итоговый код</div>
+    <div class="btn btn-gray" onclick="go(2)">Повторить обучение</div>
+  </div>
+</div>
+
+<!-- Экран загадки -->
+<div class="screen" id="riddle-screen">
+  <div class="riddle">
+    <div style="font-size:60px;margin:0 0" id="riddle-icon"></div>
+    <h2>Решите задачу</h2>
+    <p id="riddle-text" ></p>
+    <img class="clickable-img" id="riddle-img" src="" style="border-radius:16px;max-width:100%;margin:20px 0">
+    
+    <!-- Контейнер для ответов (будет меняться) -->
+    <div id="answers-container"></div>
+    
+    <div class="btn btn-red" id="submit-answer">Дать ответ</div>
+    <div style="display: flex; justify-content: space-between; width: 100%; max-width: 560px; margin-top: 20px; margin-bottom: 24px; gap: 12px;">
+      <div class="btn btn-gray" onclick="backToRoom()" style="flex: 1; padding: 16px 12px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px;">
+        <span>↩️</span> Назад
+      </div>
+      <div class="btn btn-white" onclick="showHint()" style="flex: 1; padding: 16px 12px; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px;">Подсказка</div>
+    </div>
+  </div>
+</div>
+
+<!-- Попапы -->
+<div class="popup" id="hint-popup"><div class="popup-content">
+  <h2>Подсказка</h2><p id="hint-text"></p>
+  <div class="btn btn-red" onclick="closePopup('hint-popup')">Понятно</div>
+</div></div>
+
+<div class="popup" id="correct-popup"><div class="popup-content">
+  <h1>Вы дали правильный ответ!</h1>
+  <p>Ваша цифра к итоговому коду:</p>
+  <h1 style="font-size:90px;color:#FA1C32" id="correct-digit"></h1>
+  <p>Запишите эту цифру рядом с символом на обложке</p>
+  <div class="btn btn-red" onclick="backToRoom()">Вернуться в комнату</div>
+</div></div>
+
+<div class="popup" id="wrong-popup"><div class="popup-content">
+  <h2>Неверно 😥 <br> Попробуй ещё раз!</h2>
+  <div class="btn btn-red" onclick="closePopup('wrong-popup')">Ок</div>
+</div></div>
+
+<div class="popup" id="wrong-code-popup">
+  <div class="popup-content">
+    <h2>Неверный код 🧐</h2>
+    <p>Проверьте свои записи на обороте обложки</p>
+    <div class="btn btn-red" onclick="closePopup('wrong-code-popup'); document.querySelectorAll('.code-input').forEach(i=>i.classList.remove('error'));">Попробовать снова</div>
+  </div>
+</div>
+
+<!-- Попап для увеличения картинки -->
+<div class="popup" id="image-popup">
+  <div class="popup-content" style="background: transparent; box-shadow: none; max-width: 90vw;">
+    <div style="position: relative;">
+      <img id="zoomed-image" src="" alt="" style="width: 100%; height: auto; border-radius: 16px; max-height: 80vh; object-fit: contain;">
+      <button onclick="closeImagePopup()" style="position: absolute; top: -20px; right: -20px; background: #FA1C32; color: white; border: none; width: 40px; height: 40px; border-radius: 50%; font-size: 24px; cursor: pointer;">×</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ввод кода -->
+<div class="screen" id="final-code">
+  <div class="finaly-cod">
+    <h2>Укажите итоговый код и получите приз!</h2>
+    <p>Обратитесь к своим записям на обороте обложки, чтобы правильно ввести код</p>
+    <div class="code-container">
+      <div class="final-icons">
+        <div class="icon-code">🧦</div>
+        <div class="icon-code">💡</div>
+        <div class="icon-code">❄️</div>
+        <div class="icon-code">🎁</div>
+        <div class="icon-code">🎄</div>
+      </div>
+      <div class="code-inputs">
+        <input type="text" maxlength="1" class="code-input" data-pos="0">
+        <input type="text" maxlength="1" class="code-input" data-pos="1">
+        <input type="text" maxlength="1" class="code-input" data-pos="2">
+        <input type="text" maxlength="1" class="code-input" data-pos="3">
+        <input type="text" maxlength="1" class="code-input" data-pos="4">
+      </div>
+
+    </div>
+    <div class="btn btn-red" id="check-code">Отправить код</div>
+    <div class="btn btn-white" onclick="backToRoom()">Вернуться в комнату</div>
+  </div>
+</div>
+
+<!-- Победа -->
+<div class="screen" id="win">
+  <div style="text-align:center">
+    <h1>Поздравляю! 🎉</h1>
+    <p style="font-size:20px;margin:40px 0">Ты собрал секретный код и готов к Новому году!</p>
+    
+    <div class="svg-container">
+  
+  <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"  viewBox="0 0 520 390">
+<g id="tree">
+  <ellipse id="tree-base" fill="#39445B" cx="259.5" cy="319" rx="120" ry="38"/>
+  <path id="tree-par-1" fill="#42CE8E" d="M260,185c0,0,2.5-0.8,6.7,2.6c4.3,3.4,121.1,81.2,121.1,81.2s4,3.9,1.6,9.6
+    C387,284,383,286,383,286s-49,41-123,41c-76,0-123-42.2-123-42.2s-6.1-2.8-6.5-6.8s-0.4-7.3,2.6-10.1c3-2.9,120.1-80.1,120.1-80.1
+    S255,185,260,185z"/>
+  <path id="tree-part-1-shadow" fill="#09B56B" d="M357.3,248.4c-16-10.7-35.8-23.9-52.8-35.3c-11.4,2.1-26.3,3.9-44.5,3.9
+    c-17.3,0-32.5-2-44.5-4.4c-17.1,11.3-37.1,24.6-53.1,35.3c13.3,7.4,50.1,25.1,97.7,25.1C309.2,273,344.3,255.9,357.3,248.4z"/>
+  <path id="tree-part-2" fill="#42CE8E" d="M260,123c0,0,2.5-0.8,6.7,2.6c4.3,3.4,101.1,93.2,101.1,93.2s4,3.9,1.6,9.6
+    s-6.5,6.6-6.5,6.6S323,263,260,263c-60,0-103-28.2-103-28.2s-6.1-2.8-6.5-6.8c-0.4-4-0.4-7.3,2.6-10.1c3-2.9,100.1-92.1,100.1-92.1
+    S255,123,260,123z"/>
+  <path id="tree-part-2-shadow" fill="#09B56B" d="M187,194.8c0,0,30,12.2,73,12.2c48,0,72.9-12,72.9-12s2.7-0.7,5-3.9
+    c-12.5-11.6-27.1-25.1-39.8-36.8c-6.4,1.5-19.3,3.7-38.1,3.7c-18.4,0-31.2-2.3-37.8-3.8c-12.8,11.8-27.6,25.4-40.2,36.9
+    C184,193.3,187,194.8,187,194.8z"/>
+  <path id="tree-part-3" fill="#42CE8E" d="M260,107c0,0,2.5-0.8,6.7,2.6c4.3,3.4,71.1,59.2,71.1,59.2s4,3.9,1.6,9.6
+    s-6.5,6.6-6.5,6.6S308,197,260,197c-43,0-73-12.2-73-12.2s-6.1-2.8-6.5-6.8c-0.4-4-0.4-7.3,2.6-10.1c3-2.9,70.1-58.1,70.1-58.1
+    S255,107,260,107z"/>
+  <path id="tree-part-3-shadow" fill="#09B56B" d="M260,148c28,0,42.9-5,42.9-5s1.1-0.3,2.5-1.3c-17.7-14.7-36.4-30.3-38.6-32.1
+    c-4.3-3.4-6.7-2.6-6.7-2.6c-5,0-6.9,2.8-6.9,2.8s-19.8,16.3-38.4,31.7c1.2,0.8,2.3,1.3,2.3,1.3S232,148,260,148z"/>
+  <path id="tree-part-4" fill="#42CE8E" d="M260,75c0,0,2.5-0.8,6.7,2.6c4.3,3.4,41.1,41.2,41.1,41.2s4,3.9,1.6,9.6s-6.5,6.6-6.5,6.6
+    s-14.9,5-42.9,5s-43-5.2-43-5.2s-6.1-2.8-6.5-6.8s-0.4-7.3,2.6-10.1c3-2.9,40.1-40.1,40.1-40.1S255,75,260,75z"/>
+</g>
+<g id="gifts">
+  <g id="gift-yellow">
+    <polygon id="gift-yelow-side-shadow" fill="#FFC84D" points="196,345 176,339 176,319 196,323     "/>
+    <polygon id="gift-yellow-side" fill="#FFDF9F" points="216,339 196,345 196,323 216,319     "/>
+    <polygon id="gift-yellow-top" fill="#FFDF9F" points="174,315 196,311 218,315 196,319    "/>
+    <polygon id="gift-yellow-top-shadow" fill="#FFC84D" points="174,315 174,319 196,323 218,319 218,315 196,319     "/>
+    <path id="gift-yellow-bow" fill="#D10F50" d="M188.7,313.5c-0.6-0.4-1.2-0.9-1.6-1.5s-0.5-1.5-0.2-2.1c0.4-0.8,1.3-1.2,2.2-1.3
+      c1.8-0.2,3.8,0.6,4.7,2.2c0.8,1.2,0.9,2.7,1,4.1c-0.1-1.4-0.1-2.9,0.3-4.3s1.4-2.7,2.8-3.1c0.5-0.1,1-0.2,1.5-0.2
+      c1.2,0,2.5,0.3,3,1.4c0.2,0.5,0.2,1.2,0,1.7C201.1,316.4,193,316.2,188.7,313.5z"/>
+  </g>
+  <g id="gift-red">
+    <polygon id="gift-red-side-shadow" fill="#D10F50" points="335,345 315,339 315,319 335,323     "/>
+    <polygon id="gift-red-side" fill="#DD4E85" points="355,339 335,345 335,323 355,319    "/>
+    <polygon id="gift-red-top" fill="#DD4E85" points="313,315 335,311 357,315 335,319     "/>
+    <polygon id="gift-red-top-shadow" fill="#D10F50" points="313,315 313,319 335,323 357,319 357,315 335,319    "/>
+    <path id="gift-red-bow" fill="#D10F50" d="M327.7,313.5c-0.6-0.4-1.2-0.9-1.6-1.5c-0.4-0.6-0.5-1.5-0.2-2.1
+      c0.4-0.8,1.3-1.2,2.2-1.3c1.8-0.2,3.8,0.6,4.7,2.2c0.8,1.2,0.9,2.7,1,4.1c-0.1-1.4-0.1-2.9,0.3-4.3c0.4-1.4,1.4-2.7,2.8-3.1
+      c0.5-0.1,1-0.2,1.5-0.2c1.2,0,2.5,0.3,3,1.4c0.2,0.5,0.2,1.2,0,1.7C340.1,316.4,332,316.2,327.7,313.5z"/>
+  </g>
+</g>
+<g id="Lights">
+  <circle id="l1-r4-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="146" cy="256" r="15"/>
+  <circle id="l1-r4-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="146" cy="256" r="10"/>
+  <circle id="l1-r4" fill="#FFDF9F" cx="146" cy="256" r="5"/>
+  <circle id="l2-r4-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="196" cy="286" r="15"/>
+  <circle id="l2-r4-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="196" cy="286" r="10"/>
+  <circle id="l2-r4" fill="#FFDF9F" cx="196" cy="286" r="5"/>
+  <circle id="l3-r4-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="370" cy="256" r="15"/>
+  <circle id="l3-r4-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="370" cy="256" r="10"/>
+  <circle id="l3-r4" opacity="0.5" fill="#FFDF9F" cx="370" cy="256" r="5"/>
+  <circle id="l4-r4-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="320" cy="286" r="15"/>
+  <circle id="l4-r4-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="320" cy="286" r="10"/>
+  <circle id="l4-r4" fill="#FFDF9F" cx="320" cy="286" r="5"/>
+  <circle id="l5-r4-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="260" cy="296" r="15"/>
+  <circle id="l5-r4-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="260" cy="296" r="10"/>
+  <circle id="l5-r4" fill="#FFDF9F" cx="260" cy="296" r="5"/>
+  <circle id="l1-r3-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="196" cy="216" r="15"/>
+  <circle id="l1-r3-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="196" cy="216" r="10"/>
+  <circle id="l1-r3" fill="#FFDF9F" cx="196" cy="216" r="5"/>
+  <circle id="l2-r3-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="320" cy="216" r="15"/>
+  <circle id="l2-r3-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="320" cy="216" r="10"/>
+  <ellipse id="l2-r3" fill="#FFDF9F" cx="320" cy="216" rx="5.5" ry="5"/>
+  <circle id="l3-r3-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="260" cy="226" r="15"/>
+  <circle id="l3-r3-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="260" cy="226" r="10"/>
+  <circle id="l3-r3" fill="#FFDF9F" cx="260" cy="226" r="5"/>
+  <circle id="l1-r2-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="196" cy="156" r="15"/>
+  <circle id="l1-r2-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="196" cy="156" r="10"/>
+  <circle id="l1-r2" opacity="0.5" fill="#FFDF9F" cx="196" cy="156" r="5"/>
+  <circle id="l3-r2-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="320" cy="156" r="15"/>
+  <circle id="l3-r2-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="320" cy="156" r="10"/>
+  <circle id="l3-r2" fill="#FFDF9F" cx="320" cy="156" r="5"/>
+  <circle id="l2-r2-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="260" cy="166" r="15"/>
+  <circle id="l2-r2-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="260" cy="166" r="10"/>
+  <circle id="l2-r2" fill="#FFDF9F" cx="260" cy="166" r="5"/>
+  <circle id="l1-r1-s2" class="shadow-2" opacity="0.5" fill="#FFDF9F" cx="260" cy="106" r="15"/>
+  <circle id="l1-r1-s1" class="shadow-1" opacity="0.5" fill="#FFDF9F" cx="260" cy="106" r="10"/>
+  <circle id="l1-r1" fill="#FFDF9F" cx="260" cy="106" r="5"/>
+  <path id="star-s2" class="shadow-2" opacity="0.2" fill="#FFDF9F" d="M292.5,71.5l1.4-1.4c5.9-5.9,7.7-14.8,4.5-22.5l0,0
+    c-3.2-7.7-10.6-12.7-18.9-12.8l-0.3-0.8c-3.2-7.9-10.7-13-19.2-13c-8.5,0-16,5.1-19.2,13l-0.3,0.8c-8.3,0.1-15.7,5.1-18.9,12.8
+    c-3.2,7.8-1.4,16.6,4.5,22.5l1.4,1.4l-0.5,1.1c-3.3,8.3-1,17.7,5.8,23.4c3.8,3.3,8.6,4.9,13.4,4.9c3.7,0,7.3-1,10.6-3l3.1-1.9
+    l3.1,1.9c3.2,1.9,6.9,2.9,10.6,2.9c4.9,0,9.7-1.8,13.4-4.9c6.8-5.8,9.1-15.2,5.8-23.4L292.5,71.5z"/>
+  <path id="star-s1" class="shadow-1" opacity="0.2" fill="#FFDF9F" d="M283.6,68.6l1-1c4.3-4.3,5.6-10.7,3.3-16.3l0,0c-2.3-5.6-7.7-9.2-13.7-9.3
+    l-0.2-0.6c-2.3-5.7-7.8-9.4-13.9-9.4c-6.2,0-11.6,3.7-13.9,9.4l-0.2,0.6c-6,0.1-11.4,3.7-13.7,9.3c-2.3,5.6-1.1,12,3.3,16.3l1,1
+    l-0.3,0.8c-2.4,6-0.7,12.8,4.2,17c2.8,2.4,6.2,3.6,9.7,3.6c2.7,0,5.3-0.7,7.7-2.1l2.3-1.4l2.3,1.4c2.3,1.4,5,2.1,7.7,2.1
+    c3.6,0,7-1.3,9.7-3.6c4.9-4.2,6.6-11,4.2-17L283.6,68.6z"/>
+  <path id="star" fill="#FFDF9F" d="M278.6,55.1c-0.8-1.9-2.6-3.1-4.6-3.1h-6.6l-2.7-6.9c-0.8-1.9-2.6-3.1-4.6-3.1s-3.9,1.2-4.6,3.1
+    l-2.7,6.9H246c-2,0-3.8,1.2-4.6,3.1c-0.8,1.9-0.3,4,1.1,5.4l5.7,5.7l-2.8,6.9c-0.8,2-0.2,4.3,1.4,5.7c1.6,1.4,4,1.6,5.8,0.5
+    l7.4-4.5l7.4,4.5c0.8,0.5,1.7,0.7,2.6,0.7c1.2,0,2.3-0.4,3.2-1.2c1.6-1.4,2.2-3.7,1.4-5.7l-2.8-6.9l5.7-5.7
+    C279,59.1,279.4,57,278.6,55.1z"/>
+</g>
+</svg>
+  
+</div>
+    <div class="btn btn-red" onclick="window.open('', '_blank', 'noopener,noreferrer')">Спасти Новый год</div>
+    <div class="btn btn-gray" onclick="resetGame()">Пройти ещё раз</div>
+  </div>
+</div>
+
+<script>
+// === ДАННЫЕ ЗАГАДОК ===
+const riddles = [
+  {}, // с 1
+  {text: "Внимательно посмотрите на эту картинку и ответьте на вопрос. Разгадка кроется в мелочах :) <br> Как зовут девушку в наушниках?", icon:"🧦", num:"4", img:"/games/happy-year/im_3.webp", answers:["1","2","3","4"], correct:3, hint:"Девушку зовут Аня, её фото с именем показано на заставке монитора усатого джентельмена, он же босс :)"},
+  {text: "Под каждой коробкой написано условие, и только одно из них верное. <br> Так где же на самом деле находится сюрприз?", icon:"🎁", num:"3", img:"/games/happy-year/im_2.webp", answers:["1","2","3"], correct:2, hint:"Ответ находится методом исключения. В условии задачи сказано, что верно только одно из утверждений. <br> Тогда: если бы сюрприз был в 1 коробке, тогда верны были бы 2 условия, первое и третье. Однако это противоречит правилам, верно только одно утверждение. Коробка 2 так же даёт два верных условия — второе и третье. А значит, нам не подходит. Так и получается, что сюрприз находится в коробке 3."},
+  // СНЕЖИНКА - ЗАГАДКА С ПОЛЕМ ВВОДА
+  {text: "Удачи! 🙂", icon:"❄️", num:"6", img:"/games/happy-year/im_5.webp", answers:[], correct:0, hint:"Подарок = 4 <br> Каждая деталь снеговика = 1 <br> Каждая сторона снежинки = 2", input: true},
+  {text: "Дошкольники решают эту задачу за 5–10 минут. <br> У некоторых программистов уходит на неё до часа. <br> Но многие люди, исписав несколько листов бумаги, сдаются. <br> А у вас получится?", icon:"💡", num:"2", img:"/games/happy-year/im_1.webp", answers:["6","5","4","3","2","1"], correct:4, hint:"Маленькие дети не могут составлять уравнения или искать математические закономерности, поэтому они замечают, что значение зависит от количества кружочков в каждой цифре. <br> В «9» один кружочек, в «8» — два, в «1» — ни одного, а, значит, 2026 = 2"},
+  {text: "На выгуле 6 групп лошадей. <br> Сколько лошадей в 6 группе?", icon:"🎄", num:"8", img:"/games/happy-year/im_4.webp", answers:["8","10","12","14","16"], correct:0, hint:"Логика. Числа Фибоначчи. <br> 1+1=2, 1+2=3, 2+3=5, 3+5=8"}
+];
+
+let currentRiddle = 0;
+let solved = [];
+let currentSlide = 0;
+const totalSlides = 2;
+let selectedAnswer = -1; // Текущий выбранный ответ
+let snowflakeInputValue = ""; // Для хранения введенного значения снежинки
+
+// Навигация
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.popup').forEach(p=>p.classList.remove('active'));
+  
+  if(n === 2) {
+    // Переходим к слайдеру (экраны 2-4)
+    document.getElementById('s2-4').classList.add('active');
+    goToSlide(0);
+  } else if(n===5) {
+    document.getElementById('room').classList.add('active');
+  } else if(n===8) {
+    document.getElementById('final-code').classList.add('active');
+  } else {
+    document.getElementById('s'+n).classList.add('active');
+  }
+}
+
+// Слайдер
+function goToSlide(slideIndex) {
+  currentSlide = slideIndex;
+  const slider = document.getElementById('slider');
+  slider.style.transform = `translateX(-${slideIndex * 100}%)`;
+  
+  // Обновляем точки
+  document.querySelectorAll('#s2-4 .dot').forEach((dot, index) => {
+    dot.classList.toggle('active', index === slideIndex);
+  });
+}
+
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    goToSlide(currentSlide + 1);
+  } else {
+    // Если последний слайд - переходим к комнате
+    go(5);
+  }
+}
+
+// Открытие загадки
+function openRiddle(id){
+  currentRiddle = id;
+  const r = riddles[id];
+  document.getElementById('riddle-icon').innerHTML = r.icon;
+  document.getElementById('riddle-text').innerHTML = r.text;
+  document.getElementById('riddle-img').src = r.img;
+  // Делаем все картинки в загадках кликабельными
+const riddleImg = document.getElementById('riddle-img');
+riddleImg.src = r.img;
+riddleImg.className = 'clickable-img';
+riddleImg.onclick = function() {
+  openImagePopup(r.img);
+};
+  
+  const container = document.getElementById('answers-container');
+  container.innerHTML = '';
+  selectedAnswer = -1;
+  snowflakeInputValue = "";
+  
+  // СНЕЖИНКА (ЗАГАДКА С ПОЛЕМ ВВОДА)
+  if (r.input) {
+    // Создаем поле ввода для снежинки
+    const inputContainer = document.createElement('div');
+    inputContainer.className = 'number-input-container';
+    
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'number-input-field';
+    input.placeholder = 'Введите ответ';
+    input.maxLength = '3';
+    
+    // Разрешаем только цифры
+    input.addEventListener('input', function(e) {
+      this.value = this.value.replace(/[^0-9]/g, '');
+      snowflakeInputValue = this.value;
+    });
+    
+    // Отправка по Enter
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        checkSnowflakeAnswer();
+      }
+    });
+    
+    inputContainer.appendChild(input);
+    container.appendChild(inputContainer);
+    
+    // Фокус на поле ввода
+    setTimeout(() => input.focus(), 100);
+    
+    // Настраиваем кнопку для снежинки
+    document.getElementById('submit-answer').onclick = checkSnowflakeAnswer;
+    
+  } else {
+    // ДЛЯ ОСТАЛЬНЫХ ЗАГАДОК (с вариантами ответов)
+    const answersDiv = document.createElement('div');
+    answersDiv.className = 'answers';
+    
+    r.answers.forEach((a,i)=>{
+      const b=document.createElement('div'); 
+      b.className='ans-btn'; 
+      b.textContent=a;
+      b.dataset.index = i;
+      b.onclick=function(){
+        // Убираем выделение со всех кнопок
+        document.querySelectorAll('.ans-btn').forEach(btn => {
+          btn.classList.remove('selected');
+        });
+        // Выделяем текущую кнопку
+        this.classList.add('selected');
+        selectedAnswer = i;
+      };
+      answersDiv.appendChild(b);
+    });
+    
+    container.appendChild(answersDiv);
+    
+    // Настраиваем кнопку для обычных загадок
+    document.getElementById('submit-answer').onclick = function() {
+      if (selectedAnswer === -1) {
+        alert('Сначала выберите вариант ответа!');
+        return;
+      }
+      checkAnswer(selectedAnswer);
+    };
+  }
+  
+  // Скрываем комнату и показываем экран загадки
+  document.getElementById('room').classList.remove('active');
+  document.getElementById('riddle-screen').classList.add('active');
+}
+
+// Функция проверки для снежинки
+function checkSnowflakeAnswer() {
+  const input = document.querySelector('.number-input-field');
+  const userAnswer = input ? input.value.trim() : snowflakeInputValue.trim();
+  
+  if (!userAnswer) {
+    alert('Введите ответ!');
+    return;
+  }
+  
+  // Правильный ответ для снежинки - "6"
+  if (userAnswer === "6") {
+    checkAnswer(0); // correct: 0 для снежинки
+  } else {
+    document.getElementById('wrong-popup').classList.add('active');
+    if (input) {
+      input.value = '';
+      snowflakeInputValue = '';
+      setTimeout(() => input.focus(), 100);
+    }
+  }
+}
+
+// Проверка ответа (для всех загадок)
+function syncGameProgress(completed){
+  const data = new FormData();
+  data.append('solved', String(solved.length));
+  data.append('completed', completed ? '1' : '0');
+  const csrf = document.querySelector('meta[name="csrf-token"]')?.content || '';
+  fetch('/games/happy-year/progress/', {method:'POST', body:data, credentials:'same-origin', headers:{'X-CSRFToken':csrf}})
+    .then(r=>r.ok ? r.json() : null)
+    .catch(()=>null);
+}
+
+function checkAnswer(idx){
+  const r = riddles[currentRiddle];
+  
+  // Проверяем правильность ответа
+  let isCorrect = false;
+  
+  if (r.input) {
+    // Для снежинки проверяем введенное значение
+    const userAnswer = snowflakeInputValue.trim();
+    isCorrect = (userAnswer === "6");
+  } else {
+    // Для обычных загадок проверяем индекс
+    isCorrect = (idx === r.correct);
+  }
+  
+  if(isCorrect){
+    // Если загадка еще не была решена, добавляем в решенные
+    if(!solved.includes(currentRiddle)) {
+      solved.push(currentRiddle);
+      document.querySelector(`.item[data-id="${currentRiddle}"]`).classList.add('solved');
+      document.querySelector(`.item[data-id="${currentRiddle}"]`).setAttribute('data-num', r.num);
+      document.getElementById('solvedCount').textContent = solved.length;
+      syncGameProgress(false);
+    }
+    document.getElementById('correct-digit').textContent = r.num;
+    document.getElementById('correct-popup').classList.add('active');
+  } else {
+    document.getElementById('wrong-popup').classList.add('active');
+  }
+}
+
+function showHint(){
+  document.getElementById('hint-text').innerHTML = riddles[currentRiddle].hint;
+  document.getElementById('hint-popup').classList.add('active');
+}
+
+function closePopup(id){document.getElementById(id).classList.remove('active');}
+
+function backToRoom(){
+  // Закрываем попапы
+  closePopup('correct-popup');
+  closePopup('hint-popup');
+  closePopup('wrong-popup');
+  closePopup('wrong-code-popup');
+  
+  // Скрываем ВСЕ остальные экраны
+  const screensToHide = ['riddle-screen', 'final-code', 'win', 's1', 's2-4'];
+  screensToHide.forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  
+  // Показываем комнату
+  document.getElementById('room').classList.add('active');
+}
+
+// Автофокус ввода кода
+document.querySelectorAll('.code-input').forEach((inp,i,arr)=>{
+  inp.addEventListener('input',()=>{
+    if(inp.value && i<4) arr[i+1].focus();
+  });
+});
+
+document.getElementById('check-code').onclick = ()=>{
+  const code = Array.from(document.querySelectorAll('.code-input')).map(i=>i.value).join('');
+  
+  // Убираем подсветку ошибок
+  document.querySelectorAll('.code-input').forEach(i=>i.classList.remove('error'));
+  
+  if(code === "42638"){ // 🧦4 💡2 ❄️6 🎁3 🎄8 (исправленный код: 4 2 6 3 8)
+    document.getElementById('final-code').classList.remove('active');
+    document.getElementById('win').classList.add('active');
+    syncGameProgress(true);
+  } else if(code.length===5){
+    // Подсвечиваем все поля красным
+    document.querySelectorAll('.code-input').forEach(i=>i.classList.add('error'));
+    // Показываем попап
+    document.getElementById('wrong-code-popup').classList.add('active');
+    // Очищаем поля
+    document.querySelectorAll('.code-input').forEach(i=>i.value='');
+    document.querySelector('.code-input').focus();
+  }
+};
+
+
+// Функция открытия картинки
+function openImagePopup(imgSrc) {
+  document.getElementById('zoomed-image').src = imgSrc;
+  document.getElementById('image-popup').classList.add('active');
+  // Блокируем прокрутку фона
+  document.body.style.overflow = 'hidden';
+}
+
+// Функция закрытия картинки
+function closeImagePopup() {
+  document.getElementById('image-popup').classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// Закрытие по клику вне картинки
+document.getElementById('image-popup').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeImagePopup();
+  }
+});
+
+// Полный ресет игры
+function resetGame(){
+  solved = [];
+  document.querySelectorAll('.item').forEach(it=>{
+    it.classList.remove('solved');
+    it.removeAttribute('data-num');
+  });
+  document.getElementById('solvedCount').textContent = '0';
+  document.querySelectorAll('.code-input').forEach(i=>i.value='');
+  go(1);
+}
+
+// Инициализация слайдера при загрузке
+document.addEventListener('DOMContentLoaded', function() {
+  goToSlide(0);
+});
+</script>
+</body>
+</html>

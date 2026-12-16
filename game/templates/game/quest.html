@@ -1,0 +1,11 @@
+{% extends 'accounts/base.html' %}
+{% block content %}
+<h1>{{ quest.title }}</h1>
+<p>Пройдено этапов: {{ progress.completed_stages }} из {{ total }} · Звёзды: {{ progress.stars }} ★</p>
+{% if stage %}<h2>{{ stage.title }}</h2><p>{{ stage.instruction|linebreaksbr }}</p>
+{% if feedback %}<p role="status">{{ feedback }}</p>{% endif %}
+{% if stage.hint %}<details><summary>Подсказка</summary><p>{{ stage.hint }}</p></details>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="stage_id" value="{{ stage.pk }}"><label for="answer">Ваш ответ</label><input id="answer" name="answer" required maxlength="300" autocomplete="off"><button type="submit">Ответить</button></form>
+{% else %}<h2>Вы спасли Новый год! ✨</h2><p>Волшебные часы снова идут. Настоящий герой праздника!</p>{% endif %}
+<p><a href="{% url 'game_catalog' %}">← К приключениям</a></p>
+{% endblock %}

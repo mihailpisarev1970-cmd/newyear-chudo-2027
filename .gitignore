@@ -1,0 +1,36 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+!deploy/.env.production.example
+admin_credentials.txt
+*.pem
+*.key
+
+# Local database and temporary data
+db.sqlite3
+staticfiles/
+media/
+.postgres-data/
+.postgres-log/
+*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large source media: optimized assets are committed instead
+den-rozhdeniya-deda-moroza-main/*.png
+den-rozhdeniya-deda-moroza-main/*.jpg
+den-rozhdeniya-deda-moroza-main/*.jfif
+den-rozhdeniya-deda-moroza-main/*.zip
+quiz/*.docx
+*.docx
+den-rozhdeniya-deda-moroza-main/materials/
