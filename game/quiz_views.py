@@ -40,7 +40,7 @@ def quiz_play(request, quiz_id):
     ResetStaleQuizProgress().handle()
     pre_reading_url = None
     if quiz.title == 'Викторина по рассказу Дмитрия Мордаса "Зайчик"':
-        pre_reading_url = reverse('zaychik_story') + '?v=20'
+        pre_reading_url = reverse('zaychik_story') + '?v=20261216'
     with transaction.atomic():
         get_user_model().objects.select_for_update().get(pk=request.user.pk)
         progress, _ = QuizProgress.objects.get_or_create(user=request.user, quiz=quiz)

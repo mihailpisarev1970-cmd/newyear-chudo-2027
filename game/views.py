@@ -137,7 +137,11 @@ def happy_year_asset(request, asset_path):
 @verified_required
 def zaychik_story(request):
     text = (Path(__file__).resolve().parent / 'templates' / 'game' / 'zaychik_story.txt').read_text(encoding='utf-8')
-    return render(request, 'game/zaychik_story.html', {'story': text})
+    quiz = Quiz.objects.filter(title='Викторина по рассказу Дмитрия Мордаса "Зайчик"').order_by('pk').first()
+    return render(request, 'game/zaychik_story.html', {
+        'story': text,
+        'quiz_id': quiz.pk if quiz else None,
+    })
 
 
 @verified_required

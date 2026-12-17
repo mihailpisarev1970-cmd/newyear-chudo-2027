@@ -5,5 +5,5 @@ body{background:#000;color:#fff}body:before,body:after{display:none!important}ma
 </style>
 {% endblock %}
 {% block content %}
-<div class="snowfall" aria-hidden="true">{% for i in '12345678901234567890' %}<span style="left:{{ forloop.counter0|floatformat:0 }}%;animation-delay:-{{ forloop.counter0 }}s"></span>{% endfor %}</div><div class="story-content"><a class="back-link" href="{% url 'quiz_play' 6 %}?v=21">← Вернуться к викторине</a><div>{{ story }}</div></div>
+<div class="snowfall" aria-hidden="true">{% for i in '12345678901234567890' %}<span style="left:{{ forloop.counter0|floatformat:0 }}%;animation-delay:-{{ forloop.counter0 }}s"></span>{% endfor %}</div><div class="story-content"><a class="back-link" href="{% url 'quiz_play' quiz_id %}?v=20261216">← Вернуться к викторине</a><div>{{ story }}</div></div>
 {% endblock %}

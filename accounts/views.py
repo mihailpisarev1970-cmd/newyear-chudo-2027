@@ -124,6 +124,7 @@ def dashboard(request):
     quiz_cards = []
     quizzes = list(Quiz.objects.filter(published=True).exclude(title__in=HIDDEN_QUIZ_TITLES).prefetch_related('questions').order_by('pk'))
     zaychik = next((quiz for quiz in quizzes if quiz.title == 'Викторина по рассказу Дмитрия Мордаса "Зайчик"'), None)
+    zaychik_quiz = zaychik
     if zaychik:
         quizzes.remove(zaychik)
         insert_at = next((index + 1 for index, quiz in enumerate(quizzes) if quiz.title == 'Загадки Деда Мороза'), len(quizzes))
@@ -171,6 +172,7 @@ def dashboard(request):
         'quiz_rows': quiz_rows,
         'quiz_cards': quiz_cards,
         'zaychik_title': 'Викторина по рассказу Дмитрия Мордаса "Зайчик"',
+        'zaychik_quiz': zaychik_quiz,
         'quizzes_total': QuizProgress.objects.filter(user=request.user, quiz__published=True).count(),
         'progress_percent': min(100, round(total_completed / max(1, sum(row.quest.stages.count() for row in progress_rows) + sum(row.quiz.questions.count() for row in quiz_rows) + 5) * 100)),
         'happy_progress': {'solved': happy_solved, 'completed': happy_completed, 'stars': happy_progress.stars if happy_progress else 0},
