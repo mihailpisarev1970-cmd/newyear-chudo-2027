@@ -12,7 +12,11 @@ TARGET = new_year_target(os.getenv('COUNTDOWN_TIME_ZONE', 'Europe/Moscow'))
 STATIC_DIR = Path(__file__).resolve().parent.parent / 'static'
 CONGRATULATIONS_FILE = Path(__file__).resolve().parent / 'congratulations.txt'
 BACKGROUND_VERSION = 'mobile-fast-v1'
+# Nginx и Django отдают папку static/ по /static/; NiceGUI дополнительно
+# публикует ту же папку по /assets (для локального запуска без Django).
 app.add_static_files('/assets', STATIC_DIR)
+PHOTO_URL = '/static/Mikle.webp?v=20261216'
+PHOTO_FALLBACK_URL = '/assets/Mikle.webp?v=20261216'
 
 ui.add_head_html('''<style>
 body { background: radial-gradient(circle at top, #194d53, #081a35 70%); color: #f8f5e8; }
@@ -131,7 +135,8 @@ def about() -> None:
     greeting_html = ''.join(f'<p>{html.escape(line)}</p>' for line in paragraphs)
     with ui.column().classes('hero w-full gap-4 items-center'):
         ui.html(f'''<div class="about-layout">
-            <img class="about-photo" src="/assets/Mikle.webp?v=20261216" alt="Михаил Писарев — автор проекта">
+            <img class="about-photo" src="{PHOTO_URL}" alt="Михаил Писарев — автор проекта"
+                 onerror="this.onerror=null;this.src='{PHOTO_FALLBACK_URL}'">
             <section class="about-frame">
                 {greeting_html}
             </section>
