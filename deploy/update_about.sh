@@ -12,10 +12,10 @@ cp "$SRC/frontend/congratulations.txt" "$APP/frontend/congratulations.txt"
 mkdir -p "$APP/static"
 cp "$SRC/static/Mikle.webp" "$APP/static/Mikle.webp"
 
-# Обновляем статику, отдаваемую nginx по /static/, и перезапускаем NiceGUI.
-python manage.py collectstatic --noinput 2>/dev/null || \
-    docker compose run --rm game python manage.py collectstatic --noinput
-docker compose restart game-frontend
-systemctl reload nginx 2>/dev/null || docker exec invisiproxy-proxy nginx -s reload
+# Контейнер frontend собирается из Dockerfile (COPY . /app/) без монтирования,
+# поэтому пересобираем образ и пересоздаём контейнер.
+docker compose up -d --build frontend
+nginx -t 2>/dev/null && systemctl reload nginx 2>/dev/null || true
+docker exec invisiproxy-proxy nginx -s reload 2>/dev/null || true
 
 echo "ABOUT_UPDATED"
